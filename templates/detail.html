@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} | BlogSpace{% endblock %}
+
+{% block content %}
+  <article class="mx-auto post-detail">
+    <a class="text-decoration-none" href="{{ url_for('index') }}">Back to posts</a>
+    <header class="my-4">
+      <p class="text-primary fw-semibold mb-2">By {{ post.author }} | {{ post.created_at|format_date }}</p>
+      <h1 class="fw-bold">{{ post.title }}</h1>
+      {% if post.updated_at != post.created_at %}
+        <p class="text-secondary small">Last updated {{ post.updated_at|format_date }}</p>
+      {% endif %}
+    </header>
+
+    <div class="post-content mb-4">{{ post.content|nl2br }}</div>
+
+    <div class="d-flex gap-2">
+      <a class="btn btn-secondary" href="{{ url_for('edit', post_id=post.id) }}">Edit Post</a>
+      <form action="{{ url_for('delete', post_id=post.id) }}" method="post" onsubmit="return confirm('Delete this post?');">
+        <button class="btn btn-danger" type="submit">Delete Post</button>
+      </form>
+    </div>
+  </article>
+{% endblock %}

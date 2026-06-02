@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}All Posts | BlogSpace{% endblock %}
+
+{% block content %}
+  <section class="hero-panel mb-4">
+    <div class="hero-copy">
+      <p class="text-primary fw-semibold mb-1">Open publishing platform</p>
+      <h1 class="display-6 fw-bold mb-2">Write, publish, and manage articles</h1>
+      <p class="text-secondary mb-0">A simple CRUD blog where authors can create posts, update their work, and remove outdated articles.</p>
+    </div>
+    <div class="hero-stats">
+      <span class="stats-number">{{ total_posts }}</span>
+      <span class="stats-label">total posts</span>
+    </div>
+  </section>
+
+  <section class="toolbar mb-4">
+    <form class="search-form" method="get" action="{{ url_for('index') }}">
+      <input class="form-control" type="search" name="q" value="{{ query }}" placeholder="Search by title, author, or content" aria-label="Search posts">
+      <button class="btn btn-outline-primary" type="submit">Search</button>
+      {% if query %}
+        <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Clear</a>
+      {% endif %}
+    </form>
+    <a class="btn btn-primary" href="{{ url_for('create') }}">Create New Post</a>
+  </section>
+
+  {% if posts %}
+    <div class="row g-3">
+      {% for post in posts %}
+        <div class="col-md-6 col-xl-4">
+          <article class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+              <div class="small text-secondary mb-2">By {{ post.author }} | {{ post.created_at|format_date }}</div>
+              <h2 class="h5 card-title">{{ post.title }}</h2>
+              <p class="card-text text-secondary flex-grow-1">{{ post.content|excerpt(160) }}</p>
+              <div class="d-flex gap-2">
+                <a class="btn btn-outline-primary btn-sm" href="{{ url_for('detail', post_id=post.id) }}">Read</a>
+                <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('edit', post_id=post.id) }}">Edit</a>
+                <form action="{{ url_for('delete', post_id=post.id) }}" method="post" onsubmit="return confirm('Delete this post?');">
+                  <button class="btn btn-outline-danger btn-sm" type="submit">Delete</button>
+                </form>
+              </div>
+            </div>
+          </article>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state text-center border rounded p-5 bg-light">
+      {% if query %}
+        <h2 class="h4">No matching posts</h2>
+        <p class="text-secondary">Try a different keyword or clear the search.</p>
+        <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Clear Search</a>
+      {% else %}
+        <h2 class="h4">No posts yet</h2>
+        <p class="text-secondary">Start the blog by publishing your first article.</p>
+        <a class="btn btn-primary" href="{{ url_for('create') }}">Write First Post</a>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}{{ heading }} | BlogSpace{% endblock %}
+
+{% block content %}
+  <section class="mx-auto form-shell">
+    <div class="mb-4">
+      <a class="text-decoration-none" href="{{ url_for('index') }}">Back to posts</a>
+      <h1 class="h2 fw-bold mt-3">{{ heading }}</h1>
+    </div>
+
+    <form method="post" class="card shadow-sm">
+      <div class="card-body">
+        <div class="mb-3">
+          <label class="form-label" for="title">Title</label>
+          <input class="form-control" id="title" name="title" value="{{ post.title }}" maxlength="120" placeholder="Enter a clear article title" required autofocus>
+          <div class="form-text">Maximum 120 characters.</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="author">Author</label>
+          <input class="form-control" id="author" name="author" value="{{ post.author }}" maxlength="80" placeholder="Your name" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="content">Content</label>
+          <textarea class="form-control" id="content" name="content" rows="11" placeholder="Write your article here..." required>{{ post.content }}</textarea>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary" type="submit">{{ button_text }}</button>
+          <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Cancel</a>
+        </div>
+      </div>
+    </form>
+  </section>
+{% endblock %}
